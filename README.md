@@ -25,8 +25,9 @@ Each folder holds one step: the code, a short explanation and the picture it mak
 | [7. Paint](step7_paint) | Put the 450 colours onto the 3D points | 1.6 million points painted |
 | [8. Haze](step8_haze) | Take away the light that comes from the air | 35% of the blue light was haze |
 | [9. Sun](step9_sun) | Correct for sunlight and shade | Link between brightness and sunlight: 0.81 to -0.06 |
+| [10. Merge](step10_merge) | Join three overlapping scans | 5.3 million points in one model |
 
-Still to come: join the scans together, and map the minerals.
+Still to come: map the minerals.
 
 ## Run it
 
