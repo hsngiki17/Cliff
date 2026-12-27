@@ -24,9 +24,9 @@ Each folder holds one step: the code, a short explanation and the picture it mak
 | [6. Check](step6_check) | Test it on hidden matches | 1.2 pixels typical error |
 | [7. Paint](step7_paint) | Put the 450 colours onto the 3D points | 1.6 million points painted |
 | [8. Haze](step8_haze) | Take away the light that comes from the air | 35% of the blue light was haze |
+| [9. Sun](step9_sun) | Correct for sunlight and shade | Link between brightness and sunlight: 0.81 to -0.06 |
 
-Still to come: correct for
-sunlight, and join the scans together.
+Still to come: join the scans together, and map the minerals.
 
 ## Run it
 
