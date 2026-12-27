@@ -22,8 +22,9 @@ Each folder holds one step: the code, a short explanation and the picture it mak
 | [4. Match](step4_match) | Find the same spots in both | 290 matches |
 | [5. Pose](step5_pose) | Find where the scanner stood | 1.2 pixels average error |
 | [6. Check](step6_check) | Test it on hidden matches | 1.2 pixels typical error |
+| [7. Paint](step7_paint) | Put the 450 colours onto the 3D points | 1.6 million points painted |
 
-Still to come: put the 450 colours onto the 3D points, correct for haze and
+Still to come: correct for haze and
 sunlight, and join the scans together.
 
 ## Run it
