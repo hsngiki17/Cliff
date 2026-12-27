@@ -26,8 +26,9 @@ Each folder holds one step: the code, a short explanation and the picture it mak
 | [8. Haze](step8_haze) | Take away the light that comes from the air | 35% of the blue light was haze |
 | [9. Sun](step9_sun) | Correct for sunlight and shade | Link between brightness and sunlight: 0.81 to -0.06 |
 | [10. Merge](step10_merge) | Join three overlapping scans | 5.3 million points in one model |
+| [11. Minerals](step11_minerals) | Tell two marbles apart by their colours | 36% dolomite, 37% calcite |
 
-Still to come: map the minerals.
+Still to come: compare the map with the authors' own result.
 
 ## Run it
 
