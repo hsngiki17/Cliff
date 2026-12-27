@@ -15,10 +15,10 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
-from step3_camera.camera import FIELD_OF_VIEW, STEP, Camera, rough_camera
-from step2_cloud.cloud import load_cloud
-from step4_match.match import find_matches
 from step1_scan.scan import Scan
+from step2_cloud.cloud import load_cloud
+from step3_camera.camera import FIELD_OF_VIEW, STEP, Camera, rough_camera
+from step4_match.match import NEAR, WIDE, find_matches
 
 HERE = Path(__file__).resolve().parent  # pictures and results go here
 
@@ -79,10 +79,14 @@ def pixel_error(camera, pixels, points):
     return np.hypot(column - pixels[:, 0], row - pixels[:, 1])
 
 
-def find_camera(scan, cloud, camera, rounds=2, talk=True):
-    """Match, solve, then do it again from the better position."""
-    for number in range(1, rounds + 1):
-        pixels, _, points, *_ = find_matches(scan, cloud, camera)
+def find_camera(scan, cloud, camera, talk=True):
+    """Match, solve, then do it again from the better position.
+
+    The first search is wide, because the rough guess can be far off. After
+    that we know more, so we can look closer.
+    """
+    for number, reach in enumerate([WIDE, NEAR, NEAR], start=1):
+        pixels, _, points, *_ = find_matches(scan, cloud, camera, reach)
         camera, good = solve(pixels, points, scan.width, scan.height)
         error = pixel_error(camera, pixels[good], points[good])
         if talk:
@@ -125,7 +129,7 @@ def main():
 
     # Draw a line from each good match to where its 3D point really lands.
     # Long lines mean the camera is wrong.
-    pixels, _, points, *_ = find_matches(scan, cloud, rough)
+    pixels, _, points, *_ = find_matches(scan, cloud, rough, WIDE)
     pixels, points = (
         x[pixel_error(camera, pixels, points) < ALLOWED] for x in (pixels, points)
     )

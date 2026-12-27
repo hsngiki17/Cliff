@@ -12,14 +12,17 @@ from pathlib import Path
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.spatial.distance import cdist
 
-from step3_camera.camera import rough_camera
-from step2_cloud.cloud import load_cloud
 from step1_scan.scan import Scan
+from step2_cloud.cloud import load_cloud
+from step3_camera.camera import rough_camera
 
 HERE = Path(__file__).resolve().parent  # pictures and results go here
 
 RATIO = 0.7  # how much better the best match must be than the second best
+WIDE = 60  # how far to search, in pixels, when we only have the rough guess
+NEAR = 25  # how far to search once the camera is nearly right
 
 
 def boost(layer):
@@ -35,9 +38,14 @@ def away_from_edges(area, by=4):
     return cv2.erode(area, np.ones((2 * by + 1, 2 * by + 1)))
 
 
-def find_matches(scan, cloud, camera):
+def find_matches(scan, cloud, camera, reach=NEAR):
     """Return matching (column, row) pixels in the scan, (column, row)
-    pixels in the drawing, and the 3D points they belong to."""
+    pixels in the drawing, and the 3D points they belong to.
+
+    The drawing already nearly lines up with the scan, so the right match can't
+    be far away. We only look within `reach` pixels of each spot. With fewer
+    wrong candidates, more spots have one clear winner.
+    """
     real = scan.picture()
     drawn, seen = camera.render(cloud.xyz, cloud.rgb, size=2)
     drawn = cv2.medianBlur(drawn, 3)  # removes speckles
@@ -56,10 +64,18 @@ def find_matches(scan, cloud, camera):
             boost(drawn[:, :, colour]), drawn_area
         )
 
-        # For each spot in the scan, find the two most similar in the drawing.
-        # Keep it only if the best is clearly better than the runner-up.
-        # If two spots look alike, we can't tell which one is right.
-        for best, second in cv2.BFMatcher().knnMatch(patterns_a, patterns_b, k=2):
+        # A table that says, for every pair of spots, if they are close enough
+        places_a = np.array([spot.pt for spot in spots_a])
+        places_b = np.array([spot.pt for spot in spots_b])
+        nearby = (cdist(places_a, places_b) < reach).astype(np.uint8)
+
+        # For each spot in the scan, find the two most similar nearby spots in
+        # the drawing. Keep it only if the best is clearly better than the
+        # runner-up. If two spots look alike, we can't tell which is right.
+        for pair in cv2.BFMatcher().knnMatch(patterns_a, patterns_b, k=2, mask=nearby):
+            if len(pair) < 2:
+                continue  # nothing to compare the best one with
+            best, second = pair
             if best.distance < RATIO * second.distance:
                 a = spots_a[best.queryIdx].pt
                 b = spots_b[best.trainIdx].pt
@@ -76,7 +92,7 @@ def main():
     scan = Scan(name)
     cloud = load_cloud(name)
     camera = rough_camera(name, scan.width, scan.height)
-    a, b, _, real, drawn = find_matches(scan, cloud, camera)
+    a, b, _, real, drawn = find_matches(scan, cloud, camera, WIDE)
     gap = np.hypot(*(a - b).T)
     print(f"{name}: {len(a)} matches")
     print(f"Typical gap between the two pictures: {np.median(gap):.0f} pixels")
