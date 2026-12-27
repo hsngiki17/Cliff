@@ -19,9 +19,9 @@ Each folder holds one step: the code, a short explanation and the picture it mak
 | [1. Scan](step1_scan) | Read the 450-colour scan | 1188 x 395 pixels, 450 wavelengths |
 | [2. Cloud](step2_cloud) | Read the 3D model | 2.3 million points |
 | [3. Camera](step3_camera) | Model the rotating scanner | 37% of the picture covered |
-| [4. Match](step4_match) | Find the same spots in both | 141 matches |
-| [5. Pose](step5_pose) | Find where the scanner stood | 1.3 pixels average error |
-| [6. Check](step6_check) | Test it on hidden matches | 1.0 pixel typical error |
+| [4. Match](step4_match) | Find the same spots in both | 290 matches |
+| [5. Pose](step5_pose) | Find where the scanner stood | 1.2 pixels average error |
+| [6. Check](step6_check) | Test it on hidden matches | 1.2 pixels typical error |
 
 Still to come: put the 450 colours onto the 3D points, correct for haze and
 sunlight, and join the scans together.

@@ -16,11 +16,24 @@ This test is an addition. It isn't part of the authors' tutorial.
 
     python -m step6_check.check N1
 
-**Result for N1:** the typical error is 0.99 pixels on the matches we used and 1.00
-on the hidden ones. The solved position moves by about 5 m between tests.
+**Result for N1:** the typical error is 1.15 pixels on the matches we used and 1.17
+on the hidden ones. The solved position moves by about 3 m between tests.
 
 The two lines almost touch, so the camera works on matches it never saw.
 
 ![Picture made by check.py](N1_check.png)
+
+**All six scans**
+
+| Scan | Matches | Error on hidden matches | Within 4 pixels |
+|---|---|---|---|
+| N1 | 519 | 1.2 pixels | 86% |
+| N2 | 499 | 1.5 pixels | 84% |
+| M1 | 953 | 1.5 pixels | 88% |
+| M2 | 226 | 1.4 pixels | 81% |
+| M3 | 1008 | 1.3 pixels | 90% |
+| M4 | 212 | 1.9 pixels | 77% |
+
+M4 is the weakest, because that side of the cliff was in deep shade.
 
 [Back to the main page](../README.md)
